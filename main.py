@@ -566,7 +566,7 @@ async def main():
     running = True
     while running:
         dt = clock.tick(FPS) / 1000.0
-        dt = min(dt, 0.05)  # ブラウザタブ切替時の大きなdt飛びを防止
+        dt = min(dt, 0.05)
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -583,7 +583,7 @@ async def main():
                         state = "playing"
 
                 elif state == "playing":
-                    if event.key == pygame.K_h:
+                    if event.key == pygame.K_SPACE:
                         show_help_in_game = not show_help_in_game
                     elif event.key == pygame.K_ESCAPE:
                         p1, p2, ball = create_game()
@@ -704,7 +704,7 @@ async def main():
         draw_player_hud(p2, FIELD_RIGHT, align_right=True)
 
         if state == "playing":
-            hint_str = "[H] 遊び方 / [ESC] タイトル" if use_jp else "[H] Help / [ESC] Title"
+            hint_str = "[SPACE] ポーズ・遊び方 / [ESC] タイトル" if use_jp else "[SPACE] Pause / [ESC] Title"
             hint = font_s.render(hint_str, True, GRAY)
             screen.blit(hint, (CENTER_X - hint.get_width() // 2, 18))
 
@@ -745,7 +745,7 @@ async def main():
         draw_slots(p2, FIELD_RIGHT - (110 * 4 + 12 * 3), key_labels_2p)
 
         # ==========================================
-        # オーバーレイ（タイトル / 試合中ヘルプ / 決着）
+        # オーバーレイ（タイトル / 試合中ポーズ / 決着）
         # ==========================================
         if state == "title":
             overlay = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
@@ -773,7 +773,7 @@ async def main():
             overlay = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
             overlay.fill((0, 0, 0, 195))
             screen.blit(overlay, (0, 0))
-            pause_str = "PAUSE - [H] キーで試合に戻る" if use_jp else "PAUSED - Press [H] to Resume"
+            pause_str = "PAUSE - [SPACE] キーで試合に戻る" if use_jp else "PAUSED - Press [SPACE] to Resume"
             p_txt = font_l.render(pause_str, True, YELLOW)
             screen.blit(p_txt, (CENTER_X - p_txt.get_width() // 2, 130))
             draw_howto_panel(screen, font_s, font_m, use_jp)
