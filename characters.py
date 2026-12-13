@@ -659,5 +659,5 @@ CHARACTERS = {
 
 # 初期3キャラ編成（テスト用）
 CHARACTER_ORDER = ["Giant", "Socho", "MPSweeper", "HerculesJr", "Vanguard", "Azami", "Gale", "Volt", "Priest", "Druid"]
-DEFAULT_TEAM_1P = ["Vanguard", "MPSweeper", "Gale"]
+DEFAULT_TEAM_1P = ["Giant", "MPSweeper", "Vanguard"]
 DEFAULT_TEAM_2P = ["Azami", "MPSweeper", "Priest"]
