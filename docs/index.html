@@ -189,6 +189,7 @@ function show_infobox() {
 
     <link rel="icon" type="image/png" href="favicon.png" sizes="16x16">
 
+
     <style>
         #status {
             display: inline-block;
@@ -273,6 +274,16 @@ function show_infobox() {
            right: 10px;
            border: 1px solid black;
         }
+
+        #canvas, canvas.emscripten {
+            width: min(100vw, calc(100vh * 1200 / 720)) !important;
+            height: min(100vh, calc(100vw * 720 / 1200)) !important;
+            position: absolute !important;
+            inset: 0 !important;
+            margin: auto !important;
+        }
+
+
     </style>
 
     <script>
